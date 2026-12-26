@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/json-ld'
 import PageHero from '@/components/page-hero'
+import RealScoutOfficeListings from '@/components/realscout-office-listings'
 import { formatArticleDate, getMarketPost, marketPosts } from '@/lib/blog-articles'
 import { buildMetadata } from '@/lib/page-metadata'
 import { AGENT_NAME, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site-config'
@@ -64,6 +65,7 @@ export default async function MarketPostPage({ params }: Props) {
         title={post.title}
         subtitle={`${formatArticleDate(post.date)} · ${AGENT_NAME}`}
         breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: post.category }]}
+        showOfficeListings={false}
       />
       <article className="container mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         {post.paragraphs.map((paragraph) => (
@@ -83,6 +85,7 @@ export default async function MarketPostPage({ params }: Props) {
           All articles
         </Link>
       </article>
+      <RealScoutOfficeListings />
     </div>
   )
 }
