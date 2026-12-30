@@ -1,5 +1,5 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import LocalMarketPost from '@/components/local-market-post'
 import { Calendar, Tag, ArrowRight } from 'lucide-react'
 import PageHero from '@/components/page-hero'
 import JsonLd from '@/components/json-ld'
@@ -8,8 +8,9 @@ import { siteImages } from '@/lib/site-images'
 import { buildMetadata } from '@/lib/page-metadata'
 import { generateItemListSchema, generatePageGraph } from '@/lib/structured-data'
 import { blogFaqs } from '@/lib/page-faqs'
+import { formatArticleDate, guideArticles, marketPosts, type BlogArticle } from '@/lib/blog-articles'
 
-export const metadata = buildMetadata({
+const pageMetadata = buildMetadata({
   title: 'Blog | Las Vegas 55+ Homes News | Dr. Jan Duffy',
   description:
     'Las Vegas 55+ market notes, community guides, and buyer tips from Dr. Jan Duffy. Call (702) 996-3758.',
@@ -18,31 +19,38 @@ export const metadata = buildMetadata({
   keywords: ['Las Vegas 55+ real estate blog', 'Sun City Summerlin news'],
 })
 
-export default function BlogPage() {
-  const posts = [
-    {
-      title: 'Top 10 Gated 55+ Communities in Las Vegas',
-      date: 'October 28, 2025',
-      excerpt: 'Las Vegas is an attractive destination for retirees. Discover the top 10 gated 55+ communities offering enhanced security, privacy, exclusivity, and exceptional amenities for active adults seeking secure retirement living.',
-      category: 'Las Vegas 55+ Communities',
-      href: '/las-vegas-55-guide/top-10-gated',
-    },
-    {
-      title: 'Top 10 Las Vegas 55+ Communities with Pickleball Courts',
-      date: 'August 15, 2025',
-      excerpt: 'Pickleball has rapidly grown in popularity among active adults. Discover Las Vegas 55+ communities featuring pickleball courts and learn why this sport has become so popular in active adult communities across the valley.',
-      category: 'Community Amenities',
-      href: '/las-vegas-55-guide/top-10-pickleball',
-    },
-    {
-      title: 'Las Vegas 55+ Real Estate Trends | Google Trends Insights',
-      date: 'October 30, 2025',
-      excerpt: 'Discover trending search terms and insights for Las Vegas 55+ real estate communities. Use Google Trends data to understand market interest, seasonal patterns, and regional search behavior.',
-      category: 'Market Insights',
-      href: '/blog/google-trends-insights',
-    },
-  ]
+export const metadata: Metadata = {
+  ...pageMetadata,
+  alternates: {
+    ...pageMetadata.alternates,
+    types: { 'application/rss+xml': '/feed.xml' },
+  },
+}
 
+function ArticleCard({ article }: { article: BlogArticle }) {
+  return (
+    <Link
+      href={article.href}
+      className="block rounded-lg border bg-card p-8 hover:shadow-lg transition-shadow group"
+    >
+      <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
+        <Tag className="h-4 w-4 text-primary" />
+        <span className="text-primary font-medium">{article.category}</span>
+        <span className="mx-2">•</span>
+        <Calendar className="h-4 w-4" />
+        <span>{formatArticleDate(article.date)}</span>
+      </div>
+      <h3 className="text-2xl font-semibold mb-4 group-hover:text-primary transition-colors">{article.title}</h3>
+      <p className="text-muted-foreground mb-4">{article.summary}</p>
+      <div className="flex items-center text-primary font-medium">
+        Read More
+        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+      </div>
+    </Link>
+  )
+}
+
+export default function BlogPage() {
   return (
     <div>
       <JsonLd
@@ -54,7 +62,7 @@ export default function BlogPage() {
             'Market notes, community guides, and buyer tips for Las Vegas, Henderson, and Summerlin 55+ homes from Dr. Jan Duffy.',
           path: '/blog',
           image: siteImages.golf,
-          dateModified: '2026-08-30',
+          dateModified: marketPosts[0].date,
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Blog', url: '/blog' },
@@ -64,7 +72,7 @@ export default function BlogPage() {
             generateItemListSchema({
               name: 'Las Vegas 55+ blog articles',
               description: 'Guides and market notes for 55+ homebuyers in the Las Vegas Valley.',
-              items: posts.map((post) => ({
+              items: [...marketPosts, ...guideArticles].map((post) => ({
                 name: post.title,
                 url: post.href,
                 image: siteImages.golf,
@@ -94,33 +102,16 @@ export default function BlogPage() {
       <div className="max-w-4xl space-y-12 mb-12">
         <section>
           <h2 className="text-3xl font-bold mb-6">Latest Articles and Insights</h2>
-          <div className="mb-12">
-            <LocalMarketPost />
+          <div className="space-y-8">
+            {marketPosts.map((post) => (
+              <ArticleCard key={post.href} article={post} />
+            ))}
           </div>
-          
-          
+
           <h3 className="text-2xl font-bold mb-6 mt-12">Featured Community Guides</h3>
           <div className="space-y-8">
-            {posts.map((post) => (
-              <Link
-                key={post.title}
-                href={post.href || '#'}
-                className="block rounded-lg border bg-card p-8 hover:shadow-lg transition-shadow group"
-              >
-                <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
-                  <Tag className="h-4 w-4 text-primary" />
-                  <span className="text-primary font-medium">{post.category}</span>
-                  <span className="mx-2">•</span>
-                  <Calendar className="h-4 w-4" />
-                  <span>{post.date}</span>
-                </div>
-                <h3 className="text-2xl font-semibold mb-4 group-hover:text-primary transition-colors">{post.title}</h3>
-                <p className="text-muted-foreground mb-4">{post.excerpt}</p>
-                <div className="flex items-center text-primary font-medium">
-                  Read More
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+            {guideArticles.map((article) => (
+              <ArticleCard key={article.href} article={article} />
             ))}
           </div>
         </section>
