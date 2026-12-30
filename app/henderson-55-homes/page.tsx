@@ -155,7 +155,7 @@ export default function Henderson55HomesPage() {
           <h2 className="text-3xl font-bold mb-6">About Henderson: Nevada's Premier Suburban City</h2>
           <div className="space-y-4 text-muted-foreground">
             <p>
-              Henderson has grown from a small town to Nevada's second-largest city while maintaining its community-focused character and quality of life standards. The city's careful planning and commitment to excellence have created an environment that attracts families, businesses, and active adults seeking a suburban lifestyle with urban amenities nearby.
+              Henderson has grown from a small town to Nevada's second-largest city while maintaining its community-focused character and quality of life standards. The city's careful planning and commitment to excellence have created an environment that attracts businesses and active adults seeking a suburban lifestyle with urban amenities nearby.
             </p>
             <h3 className="text-2xl font-semibold text-foreground mt-6 mb-4">Excellent Location and Access</h3>
             <p>
