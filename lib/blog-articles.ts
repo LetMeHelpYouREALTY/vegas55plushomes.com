@@ -33,7 +33,7 @@ export const marketPosts: MarketPost[] = [
     slug: 'las-vegas-55-homes-december-2026',
     href: marketPostHref('las-vegas-55-homes-december-2026'),
     title: 'Las Vegas 55+ Homes, December 2026: More Homes to Compare This Winter',
-    date: '2026-12-26',
+    date: '2026-12-30',
     category: 'Market Update',
     summary:
       "Sun City Summerlin had 168 homes for sale on December 24, and 28 sold in November. Those sales took a median of 47 days, up from 34 over the past 12 months, so buyers have more time to compare. Across Southern Nevada, the median single-family home sold for $476,000 in November, down 2.7% from a year earlier. Selling a 55+ home? Price it from the last 60 to 90 days of nearby sales, not last spring's. Buying? It's a fair time to ask about repairs or help with closing costs.",
