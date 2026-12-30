@@ -30,6 +30,25 @@ const marketPostHref = (slug: string) => `/blog/${slug}`
 
 export const marketPosts: MarketPost[] = [
   {
+    slug: 'las-vegas-55-homes-december-2026',
+    href: marketPostHref('las-vegas-55-homes-december-2026'),
+    title: 'Las Vegas 55+ Homes, December 2026: More Homes to Compare This Winter',
+    date: '2026-12-30',
+    category: 'Market Update',
+    summary:
+      "Sun City Summerlin had 168 homes for sale on December 24, and 28 sold in November. Those sales took a median of 47 days, up from 34 over the past 12 months, so buyers have more time to compare. Across Southern Nevada, the median single-family home sold for $476,000 in November, down 2.7% from a year earlier. Selling a 55+ home? Price it from the last 60 to 90 days of nearby sales, not last spring's. Buying? It's a fair time to ask about repairs or help with closing costs.",
+    paragraphs: [
+      'Buyers looking at Las Vegas 55+ communities have more homes to compare this winter. In Sun City Summerlin, 168 homes were for sale on December 24, and 28 sold in November.',
+      'Those November sales took a median of 47 days, up from 34 days over the last 12 months. The median sale price over those 12 months was $440,000.',
+      'The wider market has cooled too. Across Southern Nevada, the median single-family home sold for $476,000 in November, down 2.7% from a year earlier. At month end, 7,753 houses were listed without an offer, up 10.2%.',
+      'The average 30-year fixed rate was 7.21% on December 24. Many buyers skip the loan: 26.7% of November sales across Southern Nevada were cash.',
+    ],
+    takeaway:
+      "If you're buying, it's a fair time to ask about repairs or help with closing costs. If you're selling, price from the last 60 to 90 days of nearby sales, not last spring's. Thinking about a move into or within a 55+ community? Call or text Dr. Jan at",
+    sources:
+      'Sources: Las Vegas REALTORS November 2026 report (December 8, 2026); Las Vegas REALTORS MLS data for Sun City Summerlin as of December 24, 2026, as reported by a local brokerage; Freddie Mac weekly rate survey (December 24, 2026). Listing counts change daily.',
+  },
+  {
     slug: 'las-vegas-55-communities-november-2026',
     href: marketPostHref('las-vegas-55-communities-november-2026'),
     title: "Las Vegas 55+ Communities, November 2026: Prices, Pace and What's for Sale",
